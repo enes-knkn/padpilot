@@ -1,0 +1,33 @@
+name: Problem / Problème
+description: Something does not work. / Quelque chose ne marche pas.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Do not include your name, e-mail address, passwords or private screenshots.
+        **Cette page est publique.** N'y mettez ni nom, ni adresse e-mail, ni mot de passe, ni capture privée.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens? / Que se passe-t-il ?
+      description: What you did, what you expected, what you got. / Ce que vous avez fait, ce que vous attendiez, ce qui s'est passé.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Report from the app / Rapport de l'app
+      description: |
+        In PadPilot, choose "Report a problem", read the report, remove anything you do not want to share, then paste it here. If the app does not start, write your version of Windows or macOS.
+        Dans PadPilot, choisissez « Signaler un problème », lisez le rapport, retirez ce que vous ne voulez pas partager, puis collez-le ici. Si l'app ne démarre pas, indiquez votre version de Windows ou de macOS.
+    validations:
+      required: true
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often? / À quelle fréquence ?
+      options:
+        - Every time / À chaque fois
+        - Sometimes / Parfois
+        - Once / Une seule fois

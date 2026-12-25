@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>PadPilot : votre pavé tactile devient un panneau de contrôle</title>
+<meta name="description" content="Maintenez une touche et le pavé tactile de votre portable devient un panneau de contrôle : volume, luminosité, musique, raccourcis. Gratuit, pour Windows, avec une bêta pour Mac.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://enes-knkn.github.io/padpilot/fr/">
+<link rel="alternate" hreflang="en" href="https://enes-knkn.github.io/padpilot/">
+<link rel="alternate" hreflang="fr" href="https://enes-knkn.github.io/padpilot/fr/">
+<meta property="og:title" content="PadPilot">
+<meta property="og:description" content="Maintenez une touche : le pavé tactile de votre portable devient un panneau de contrôle.">
+<meta property="og:image" content="https://enes-knkn.github.io/padpilot/img/logo.png">
+<link rel="icon" type="image/png" href="../img/logo.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.2L12 18.6V5.4L7.2 9.5zM15.3 9a4.2 4.2 0 0 1 0 6M17.9 6.6a7.7 7.7 0 0 1 0 10.8"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M5 14v-3a7 7 0 0 1 14 0v3M5 12.5h2.5v5H6a1 1 0 0 1-1-1zM19 12.5h-2.5v5H18a1 1 0 0 0 1-1zM18 17.5c0 1.9-1.6 2.9-4 2.9"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9.2" y="3.5" width="5.6" height="10.5" rx="2.8"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3"/></symbol>
+  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 9.5v4M9.8 3.5h4.4M18 6.5l1.5 1.5"/></symbol>
+  <symbol id="i-previous" viewBox="0 0 24 24"><path d="M6 5.5v13M18 5.5v13L9 12z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5.5v13M6 5.5v13l9-6.5z"/></symbol>
+</svg>
+
+<header class="top wrap">
+  <a class="brand" href="./"><img src="../img/logo.png" width="36" height="36" alt="">PadPilot</a>
+  <nav aria-label="Page">
+    <a class="wide" href="#download">Télécharger</a>
+    <a href="../#en" hreflang="en" lang="en">English</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <div class="pitch">
+    <h1>Maintenez une touche. Votre pavé tactile devient un panneau de contrôle.</h1>
+    <p class="lead">Glissez le long d’un bord pour le volume, choisissez un bouton en haut. Relâchez : le pavé redevient normal.</p>
+    <p class="actions"><a class="button" href="#download">Télécharger</a> <a class="button quiet" href="#gestures">Voir les gestes</a></p>
+    <p class="small">Gratuit. Windows 10 et 11, première bêta pour Mac.</p>
+  </div>
+
+  <figure class="demo">
+    <div class="pad" role="img" aria-label="Dessin d’un pavé tactile : un doigt monte le long du bord gauche et le volume augmente, puis il glisse sur les boutons du haut et se lève sur Capture.">
+      <div class="zones">
+        <div class="slider left"><span class="fill volume"></span><svg><use href="#i-volume"/></svg></div>
+        <div class="slider right"><span class="fill light"></span><svg><use href="#i-sun"/></svg></div>
+        <div class="key deck d1"><svg><use href="#i-headset"/></svg><span>Discord</span></div>
+        <div class="key deck d2"><svg><use href="#i-mic"/></svg><span>Micro</span></div>
+        <div class="key deck d3"><svg><use href="#i-crop"/></svg><span>Capture</span></div>
+        <div class="key deck d4"><svg><use href="#i-timer"/></svg><span>Minuteur</span></div>
+        <div class="key media m1"><svg><use href="#i-previous"/></svg></div>
+        <div class="key media m2"><svg><use href="#i-play"/></svg></div>
+        <div class="key media m3"><svg><use href="#i-next"/></svg></div>
+      </div>
+      <span class="finger"></span>
+    </div>
+    <div class="under" aria-hidden="true">
+      <span class="cap">Verr. Maj.</span>
+      <span class="bubbles">
+        <span class="bubble b-volume"><svg><use href="#i-volume"/></svg><span class="bar"><span></span></span><span class="percent"></span></span>
+        <span class="bubble b-deck"><span class="n1">Discord</span><span class="n2">Micro</span><span class="n3">Capture</span></span>
+      </span>
+      <span class="pause"><input type="checkbox" id="still"><label for="still">Pause</label></span>
+    </div>
+    <figcaption>Un dessin, pas un enregistrement. À l’écran, vous ne voyez que la petite bulle, sauf si vous choisissez d’afficher tout le panneau.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap row" id="how">
+  <h2>Comment ça marche</h2>
+  <ol class="steps">
+    <li><strong>Maintenez.</strong> Verr. Maj. sous Windows, Commande droite sur Mac ; une autre touche si vous préférez. Un appui bref garde sa fonction normale.</li>
+    <li><strong>Glissez, touchez ou balayez.</strong> Le curseur reste figé tant que la touche est tenue : aucun clic par accident.</li>
+    <li><strong>Relâchez.</strong> Le pavé redevient normal.</li>
+  </ol>
+</section>
+
+<section class="wrap row" id="gestures">
+  <h2>Les gestes</h2>
+  <div>
+    <table>
+      <caption>La disposition de départ. Tout peut être changé.</caption>
+      <thead><tr><th scope="col">Sur le pavé</th><th scope="col">Ce qui se passe</th></tr></thead>
+      <tbody>
+        <tr><td>Glisser le long du bord gauche</td><td>Volume</td></tr>
+        <tr><td>Glisser le long du bord droit</td><td>Luminosité</td></tr>
+        <tr><td>Poser un doigt en haut, glisser, lever</td><td>Lance le bouton choisi</td></tr>
+        <tr><td>Rester 0,7 s sur un bouton du haut, lever</td><td>Sa seconde action, si vous en avez choisi une</td></tr>
+        <tr><td>Toucher en bas</td><td>Précédent, lecture ou pause, suivant</td></tr>
+        <tr><td>Balayer le centre</td><td>Changer de bureau, voir toutes les fenêtres, afficher le bureau</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap row" id="actions">
+  <h2>Ce qu’un bouton peut faire</h2>
+  <div>
+    <dl>
+      <div><dt>Son</dt><dd>Couper le son ou le micro, changer de sortie audio, mode cours : tout se tait, puis revient comme avant.</dd></div>
+      <div><dt>Applications et texte</dt><dd>Ouvrir une app ou un site, envoyer un raccourci, écrire un texte tout prêt, coller sans mise en forme, lancer un script.</dd></div>
+      <div><dt>Fenêtres et bureaux</dt><dd>Capture d’écran, verrouillage, fenêtre sur un côté ou toujours au-dessus, historique du presse-papiers.</dd></div>
+      <div><dt>Discord</dt><dd>Micro, sourdine, quitter le vocal, partager l’écran, par ses raccourcis clavier.</dd></div>
+      <div><dt>Petits plus</dt><dd>Jusqu’à six actions avec un seul bouton, minuteur silencieux, ordinateur gardé éveillé, heure et batterie, pile ou face.</dd></div>
+    </dl>
+    <p>La barre du haut contient de un à cinq boutons, et peut changer selon l’application utilisée.</p>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../img/settings-deck-dark.png">
+      <img class="shot" src="../img/settings-deck-light.png" width="1569" height="1085" loading="lazy" alt="La fenêtre de réglages de PadPilot, à la page où l’on choisit les boutons du haut, leur icône, leur nom et leur action.">
+    </picture>
+  </div>
+</section>
+
+<section class="wrap row" id="download">
+  <h2>Télécharger</h2>
+  <div>
+    <ul class="files">
+      <li>
+        <div><h3>Windows</h3><p>Windows 10 (version 2004) ou 11, 64 bits, avec un pavé tactile de précision, comme sur la plupart des portables récents.</p><p class="small">Fichier : <code>PadPilot-Windows</code></p></div>
+        <a class="button" href="https://github.com/enes-knkn/padpilot/releases">Windows<span class="hidden">, sur GitHub</span></a>
+      </li>
+      <li>
+        <div><h3>Mac à puce Apple <span class="tag">Première bêta</span></h3><p>Puce M1 ou plus récente, macOS 14 ou plus récent.</p><p class="small">Fichier : <code>PadPilot-Mac-AppleSilicon</code></p></div>
+        <a class="button quiet" href="https://github.com/enes-knkn/padpilot/releases">Mac puce Apple<span class="hidden">, sur GitHub</span></a>
+      </li>
+      <li>
+        <div><h3>Mac Intel <span class="tag">Première bêta</span></h3><p>Processeur Intel, macOS 14 ou plus récent.</p><p class="small">Fichier : <code>PadPilot-Mac-Intel</code></p></div>
+        <a class="button quiet" href="https://github.com/enes-knkn/padpilot/releases">Mac Intel<span class="hidden">, sur GitHub</span></a>
+      </li>
+    </ul>
+    <p>Les boutons ouvrent la page GitHub de toutes les versions. Prenez le fichier nommé ci-dessus, en haut de la liste.</p>
+    <p><strong>La version Mac est toute nouvelle et n’a pas encore été essayée sur beaucoup de machines.</strong> Attendez-vous à des défauts et à des actions absentes. En cas de souci, « Signaler un problème », dans l’app, prépare un rapport que vous pouvez lire avant de l’envoyer.</p>
+    <p class="small">Quel Mac avez-vous ? Menu Pomme, À propos de ce Mac : « Puce » veut dire puce Apple, « Processeur » veut dire Intel.</p>
+  </div>
+</section>
+
+<section class="wrap row" id="first-launch">
+  <h2>Le premier lancement</h2>
+  <div>
+    <p>Windows et macOS vont vous dire qu’ils ne savent pas qui a fait PadPilot. C’est vrai : une signature reconnue est payante, et cette app gratuite n’en a pas. Continuez seulement si votre fichier vient de la page GitHub ci-dessus. Le code est public, et <code>SHA256SUMS.txt</code> permet de vérifier votre copie.</p>
+    <details open>
+      <summary>Sous Windows</summary>
+      <ol>
+        <li>Décompressez le fichier, puis double-cliquez sur <code>PadPilot.exe</code>. Il n’y a rien à installer.</li>
+        <li>Si « Windows a protégé votre ordinateur » apparaît, choisissez <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</li>
+        <li>PadPilot apparaît près de l’horloge, et un court guide fait essayer chaque geste.</li>
+      </ol>
+      <p>Sur certains PC Windows 11, le Contrôle intelligent des applications bloque les apps non signées sans laisser le choix. PadPilot n’y fonctionne pas. Nous déconseillons de couper cette protection juste pour lui.</p>
+    </details>
+    <details open>
+      <summary>Sur Mac</summary>
+      <ol>
+        <li>Décompressez le fichier et placez <b>PadPilot</b> dans le dossier Applications.</li>
+        <li>Ouvrez-le. macOS dit qu’il n’a pas pu vérifier l’app : choisissez <b>Terminé</b>.</li>
+        <li>Dans l’heure, ouvrez <b>Réglages Système</b>, <b>Confidentialité et sécurité</b>, descendez jusqu’à Sécurité et choisissez <b>Ouvrir quand même</b>. macOS demande de confirmer, avec votre mot de passe ou Touch ID.</li>
+        <li>PadPilot demande ensuite l’autorisation <b>Accessibilité</b>. Activez-la dans la page qui s’ouvre.</li>
+      </ol>
+      <p>Après chaque nouvelle version, macOS peut oublier cette autorisation : retirez PadPilot de la liste Accessibilité, puis ajoutez-le de nouveau.</p>
+    </details>
+  </div>
+</section>
+
+<section class="wrap row" id="privacy">
+  <h2>Autorisations et vie privée</h2>
+  <div>
+    <ul>
+      <li>Pas de compte, pas de suivi, pas de statistiques, pas de publicité.</li>
+      <li>PadPilot n’enregistre pas ce que vous tapez. Vos réglages restent sur votre ordinateur.</li>
+      <li>Sous Windows, il va en ligne pour une seule chose : demander à GitHub, une fois par jour, s’il existe une nouvelle version. Cela se désactive. La version Mac ne va pas en ligne.</li>
+      <li>Sous Windows, aucun droit administrateur. Sur Mac, l’autorisation Accessibilité sert à voir la touche tenue, à figer le curseur et à envoyer les raccourcis.</li>
+      <li>Les textes tout prêts sont enregistrés en clair : n’y mettez pas de mot de passe.</li>
+    </ul>
+    <p class="small">Cette page n’a pas de cookie et ne charge rien d’ailleurs. GitHub l’héberge et, comme tout hébergeur, voit l’adresse des visiteurs.</p>
+  </div>
+</section>
+
+<section class="wrap row" id="limits">
+  <h2>Bon à savoir</h2>
+  <ul>
+    <li>Un ou deux doigts seulement. Les gestes à trois et quatre doigts restent ceux du système.</li>
+    <li>Une souris externe est figée elle aussi tant que la touche est tenue.</li>
+    <li>Sous Windows, rien ne se passe quand une fenêtre administrateur est au premier plan.</li>
+    <li>La luminosité se règle sur les écrans que le système sait piloter, en général l’écran intégré.</li>
+    <li>PadPilot ne voit pas si votre micro est coupé dans Discord : il envoie seulement le raccourci.</li>
+  </ul>
+</section>
+
+<section class="wrap row" id="free">
+  <h2>Gratuit</h2>
+  <div>
+    <p>PadPilot est gratuit, sans compte ni publicité, chez vous comme au travail. Son code n’est pas ouvert : il ne peut être ni revendu, ni republié.</p>
+    <p><a href="https://github.com/enes-knkn/padpilot/blob/main/LICENSE">Licence</a> · <a href="https://github.com/enes-knkn/padpilot/issues">Signaler un problème ou proposer une idée</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>PadPilot, par enes-knkn. Projet indépendant, sans lien avec Microsoft, Apple ou Discord.</p>
+  <p><a href="../#en" hreflang="en" lang="en">English</a></p>
+</footer>
+</body>
+</html>

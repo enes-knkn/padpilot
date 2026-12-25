@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>PadPilot: your touchpad becomes a control panel</title>
+<meta name="description" content="Hold a key and your laptop's touchpad becomes a control panel: volume, brightness, music, shortcuts. Free, for Windows, with a Mac beta.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://enes-knkn.github.io/padpilot/">
+<link rel="alternate" hreflang="en" href="https://enes-knkn.github.io/padpilot/">
+<link rel="alternate" hreflang="fr" href="https://enes-knkn.github.io/padpilot/fr/">
+<meta property="og:title" content="PadPilot">
+<meta property="og:description" content="Hold a key: your laptop's touchpad becomes a control panel.">
+<meta property="og:image" content="https://enes-knkn.github.io/padpilot/img/logo.png">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.2L12 18.6V5.4L7.2 9.5zM15.3 9a4.2 4.2 0 0 1 0 6M17.9 6.6a7.7 7.7 0 0 1 0 10.8"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M5 14v-3a7 7 0 0 1 14 0v3M5 12.5h2.5v5H6a1 1 0 0 1-1-1zM19 12.5h-2.5v5H18a1 1 0 0 0 1-1zM18 17.5c0 1.9-1.6 2.9-4 2.9"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9.2" y="3.5" width="5.6" height="10.5" rx="2.8"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3"/></symbol>
+  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 9.5v4M9.8 3.5h4.4M18 6.5l1.5 1.5"/></symbol>
+  <symbol id="i-previous" viewBox="0 0 24 24"><path d="M6 5.5v13M18 5.5v13L9 12z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5.5v13M6 5.5v13l9-6.5z"/></symbol>
+</svg>
+
+<header class="top wrap">
+  <a class="brand" href="./"><img src="img/logo.png" width="36" height="36" alt="">PadPilot</a>
+  <nav aria-label="Page">
+    <a class="wide" href="#download">Download</a>
+    <a href="fr/" hreflang="fr" lang="fr">Français</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <div class="pitch">
+    <h1>Hold a key. Your touchpad becomes a control panel.</h1>
+    <p class="lead">Slide along an edge for the volume, pick a button at the top. Let go, and it is a touchpad again.</p>
+    <p class="actions"><a class="button" href="#download">Download</a> <a class="button quiet" href="#gestures">See the gestures</a></p>
+    <p class="small">Free. Windows 10 and 11, Mac in early beta.</p>
+  </div>
+
+  <figure class="demo">
+    <div class="pad" role="img" aria-label="Drawing of a touchpad: a finger slides up the left edge and the volume rises, then slides along the top buttons and lifts on Screenshot.">
+      <div class="zones">
+        <div class="slider left"><span class="fill volume"></span><svg><use href="#i-volume"/></svg></div>
+        <div class="slider right"><span class="fill light"></span><svg><use href="#i-sun"/></svg></div>
+        <div class="key deck d1"><svg><use href="#i-headset"/></svg><span>Discord</span></div>
+        <div class="key deck d2"><svg><use href="#i-mic"/></svg><span>Mic</span></div>
+        <div class="key deck d3"><svg><use href="#i-crop"/></svg><span>Screenshot</span></div>
+        <div class="key deck d4"><svg><use href="#i-timer"/></svg><span>Timer</span></div>
+        <div class="key media m1"><svg><use href="#i-previous"/></svg></div>
+        <div class="key media m2"><svg><use href="#i-play"/></svg></div>
+        <div class="key media m3"><svg><use href="#i-next"/></svg></div>
+      </div>
+      <span class="finger"></span>
+    </div>
+    <div class="under" aria-hidden="true">
+      <span class="cap">Caps Lock</span>
+      <span class="bubbles">
+        <span class="bubble b-volume"><svg><use href="#i-volume"/></svg><span class="bar"><span></span></span><span class="percent"></span></span>
+        <span class="bubble b-deck"><span class="n1">Discord</span><span class="n2">Mic</span><span class="n3">Screenshot</span></span>
+      </span>
+      <span class="pause"><input type="checkbox" id="still"><label for="still">Pause</label></span>
+    </div>
+    <figcaption>An illustration, not a recording. On screen you only see the small bubble, unless you choose to show the whole panel.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap row" id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Hold.</strong> Caps Lock on Windows, the right Command key on a Mac; you can choose another. A short press keeps doing what it always did.</li>
+    <li><strong>Slide, tap or swipe.</strong> The pointer stays still while the key is held, so nothing gets clicked by accident.</li>
+    <li><strong>Let go.</strong> Your touchpad is back to normal.</li>
+  </ol>
+</section>
+
+<section class="wrap row" id="gestures">
+  <h2>Gestures</h2>
+  <div>
+    <table>
+      <caption>The layout you start with. Everything can be changed.</caption>
+      <thead><tr><th scope="col">On the touchpad</th><th scope="col">What happens</th></tr></thead>
+      <tbody>
+        <tr><td>Slide along the left edge</td><td>Volume</td></tr>
+        <tr><td>Slide along the right edge</td><td>Brightness</td></tr>
+        <tr><td>Finger on the top row, slide, lift</td><td>Runs the button you picked</td></tr>
+        <tr><td>Rest 0.7 s on a top button, lift</td><td>Its second action, if you gave it one</td></tr>
+        <tr><td>Tap the bottom</td><td>Previous, play or pause, next</td></tr>
+        <tr><td>Swipe in the middle</td><td>Change desktop, see all windows, show the desktop</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap row" id="actions">
+  <h2>What a button can do</h2>
+  <div>
+    <dl>
+      <div><dt>Sound</dt><dd>Mute the sound or the microphone, change the audio output, class mode: everything silent, then back as it was.</dd></div>
+      <div><dt>Apps and text</dt><dd>Open an app or a site, send a shortcut, type a ready-made text, paste without formatting, run a script.</dd></div>
+      <div><dt>Windows and desktops</dt><dd>Screenshot, lock, move a window to one side, keep it on top, clipboard history.</dd></div>
+      <div><dt>Discord</dt><dd>Microphone, deafen, leave the call, share the screen, through its keyboard shortcuts.</dd></div>
+      <div><dt>Extras</dt><dd>Up to six actions with one button, silent timer, keep the computer awake, time and battery, heads or tails.</dd></div>
+    </dl>
+    <p>The top row holds one to five buttons, and can change with the app you are using.</p>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="img/settings-deck-dark-en.png">
+      <img class="shot" src="img/settings-deck-light-en.png" width="1569" height="1085" loading="lazy" alt="The PadPilot settings window, on the page where you choose the top buttons, their icon, name and action.">
+    </picture>
+  </div>
+</section>
+
+<section class="wrap row" id="download">
+  <h2>Download</h2>
+  <div>
+    <ul class="files">
+      <li>
+        <div><h3>Windows</h3><p>Windows 10 (version 2004) or 11, 64-bit, with a precision touchpad, as on most recent laptops.</p><p class="small">File: <code>PadPilot-Windows</code></p></div>
+        <a class="button" href="https://github.com/enes-knkn/padpilot/releases">Windows<span class="hidden"> version, on GitHub</span></a>
+      </li>
+      <li>
+        <div><h3>Mac, Apple silicon <span class="tag">Early beta</span></h3><p>M1 chip or later, macOS 14 or later.</p><p class="small">File: <code>PadPilot-Mac-AppleSilicon</code></p></div>
+        <a class="button quiet" href="https://github.com/enes-knkn/padpilot/releases">Mac Apple silicon<span class="hidden"> version, on GitHub</span></a>
+      </li>
+      <li>
+        <div><h3>Mac, Intel <span class="tag">Early beta</span></h3><p>Intel processor, macOS 14 or later.</p><p class="small">File: <code>PadPilot-Mac-Intel</code></p></div>
+        <a class="button quiet" href="https://github.com/enes-knkn/padpilot/releases">Mac Intel<span class="hidden"> version, on GitHub</span></a>
+      </li>
+    </ul>
+    <p>The buttons open the GitHub page with every version. Take the file named above, at the top of the list.</p>
+    <p><strong>The Mac version is new and has not been tried on many machines yet.</strong> Expect rough edges and missing actions. If something fails, “Report a problem” in the app prepares a report you can read before sending it.</p>
+    <p class="small">Not sure which Mac you have? Apple menu, About This Mac: “Chip” means Apple silicon, “Processor” means Intel.</p>
+  </div>
+</section>
+
+<section class="wrap row" id="first-launch">
+  <h2>The first launch</h2>
+  <div>
+    <p>Windows and macOS will warn you that they do not know who made PadPilot. That is true: a recognised signature has to be paid for, and this free app does not have one. Go ahead only if your file comes from the GitHub page above. The code is public, and <code>SHA256SUMS.txt</code> lets you check your copy.</p>
+    <details open>
+      <summary>On Windows</summary>
+      <ol>
+        <li>Unzip the file, then double-click <code>PadPilot.exe</code>. There is nothing to install.</li>
+        <li>If you see “Windows protected your PC”, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>PadPilot appears next to the clock, and a short guide lets you try each gesture.</li>
+      </ol>
+      <p>Some Windows 11 PCs use Smart App Control, which blocks unsigned apps without offering a choice. PadPilot will not run there. We do not advise turning that protection off just for PadPilot.</p>
+    </details>
+    <details open>
+      <summary>On a Mac</summary>
+      <ol>
+        <li>Unzip the file and move <b>PadPilot</b> to your Applications folder.</li>
+        <li>Open it. macOS says it could not verify the app: choose <b>Done</b>.</li>
+        <li>Within the hour, open <b>System Settings</b>, <b>Privacy &amp; Security</b>, scroll down to Security and choose <b>Open Anyway</b>. macOS asks you to confirm, with your password or Touch ID.</li>
+        <li>PadPilot then asks for the <b>Accessibility</b> permission. Turn it on in the page that opens.</li>
+      </ol>
+      <p>After each new version, macOS may forget that permission: remove PadPilot from the Accessibility list, then add it again.</p>
+    </details>
+  </div>
+</section>
+
+<section class="wrap row" id="privacy">
+  <h2>Permissions and privacy</h2>
+  <div>
+    <ul>
+      <li>No account, no tracking, no statistics, no ads.</li>
+      <li>PadPilot does not record what you type. Your settings stay on your computer.</li>
+      <li>On Windows, it goes online for one thing: asking GitHub once a day for a new version. You can turn this off. The Mac version does not go online.</li>
+      <li>On Windows, no administrator rights. On a Mac, Accessibility is needed to notice the held key, keep the pointer still and send shortcuts.</li>
+      <li>Ready-made texts are saved unencrypted: do not put a password in them.</li>
+    </ul>
+    <p class="small">This page has no cookies and loads nothing from elsewhere. GitHub hosts it and, like any host, sees the address of its visitors.</p>
+  </div>
+</section>
+
+<section class="wrap row" id="limits">
+  <h2>Good to know</h2>
+  <ul>
+    <li>One or two fingers only. Three- and four-finger gestures still belong to your system.</li>
+    <li>An external mouse also stays still while the key is held.</li>
+    <li>On Windows, nothing happens while an administrator window is in front.</li>
+    <li>Brightness works on screens the system can control, usually the built-in one.</li>
+    <li>PadPilot cannot see whether you are muted in Discord: it only presses the shortcut.</li>
+  </ul>
+</section>
+
+<section class="wrap row" id="free">
+  <h2>Free</h2>
+  <div>
+    <p>PadPilot is free, with no account and no ads, at home and at work. Its code is not open: it may not be resold or republished.</p>
+    <p><a href="https://github.com/enes-knkn/padpilot/blob/main/LICENSE">License</a> · <a href="https://github.com/enes-knkn/padpilot/issues">Report a problem or suggest an idea</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>PadPilot, by enes-knkn. An independent project, not affiliated with Microsoft, Apple or Discord.</p>
+  <p><a href="fr/" hreflang="fr" lang="fr">Français</a></p>
+</footer>
+</body>
+</html>

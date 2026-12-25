@@ -1,0 +1,26 @@
+name: Idea / Idée
+description: Suggest an improvement. / Proposer une amélioration.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Do not include personal information.
+        **Cette page est publique.** N'y mettez aucune information personnelle.
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do? / Qu'aimeriez-vous faire ?
+      description: Describe the need rather than the solution. / Décrivez le besoin plutôt que la solution.
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How do you do it today? / Comment faites-vous aujourd'hui ?
+  - type: dropdown
+    id: system
+    attributes:
+      label: System / Système
+      multiple: true
+      options: [Windows, Mac]
